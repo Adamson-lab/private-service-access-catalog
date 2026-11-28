@@ -1,0 +1,12 @@
+{
+  "default_port": 443,
+  "min_port": 1,
+  "max_port": 65535,
+  "allowed_mechanisms": [
+    "aws-privatelink",
+    "azure-private-endpoint",
+    "gcp-private-service-connect"
+  ],
+  "allowed_environments": ["dev", "staging", "prod"],
+  "require_tls": true
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psactl"
+version = "0.1.0"
+description = "Private service access catalog validator, Rego policy reference, Terraform modules, and deterministic compiler for AWS PrivateLink, Azure Private Endpoint, and GCP Private Service Connect"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+psactl = "psactl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

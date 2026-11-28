@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Eng as Engineer or CI
+    participant CLI as psactl.cli
+    participant Ledger as CatalogAuditLedger
+    participant Gen as generated/*.tfvars.json
+
+    Eng->>CLI: validate catalog/*.yaml
+    alt Invalid port, mechanism, or environment
+        CLI-->>Eng: exit 1 with validation errors
+    else Valid catalog entry
+        CLI->>Gen: write sorted tfvars.json
+        CLI->>Ledger: append(compiled_service_access)
+        Ledger-->>CLI: verified event_hash
+        CLI-->>Eng: exit 0 with compilation summary
+    end

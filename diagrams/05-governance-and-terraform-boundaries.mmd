@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph GovernanceBoundary["Catalog Schema and Policy"]
+        Cfg["config/catalog_defaults.json"]
+        Schema["schema/service_access.schema.json"]
+        Doc["scripts/doctor.py"]
+        Policy["policies/private_service_access.rego"]
+    end
+
+    subgraph TerraformBoundary["Terraform Modules and Stack"]
+        AwsMod["infra/modules/aws-interface-endpoint"]
+        AzMod["infra/modules/azure-private-link-service"]
+        GcpMod["infra/modules/gcp-psc-consumer"]
+        Stack["infra/stacks/private-service-catalog"]
+        AwsMod --> Stack
+        AzMod --> Stack
+        GcpMod --> Stack
+    end
+
+    Doc --> Cfg
+    Doc --> Schema
+    Policy -.->|"Policy rule reference"| AwsMod

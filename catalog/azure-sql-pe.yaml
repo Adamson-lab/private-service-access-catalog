@@ -1,0 +1,7 @@
+service_id: svc-azsql-pe-02
+service_name: privatelink.database.windows.net
+mechanism: azure-private-endpoint
+endpoint_port: 1433
+environment: prod
+owner_team: core-data-az
+consumer_vpc_ref: vnet-hub-prod-02

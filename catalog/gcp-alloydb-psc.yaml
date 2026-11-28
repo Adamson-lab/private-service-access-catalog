@@ -1,0 +1,7 @@
+service_id: svc-alloydb-psc-03
+service_name: alloydb.us-central1.rep.googleapis.com
+mechanism: gcp-private-service-connect
+endpoint_port: 5432
+environment: staging
+owner_team: cloud-db-gcp
+consumer_vpc_ref: vpc-shared-gcp-03

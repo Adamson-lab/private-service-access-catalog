@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Proposed
+    Proposed --> Validated: validate_catalog_entry() passes
+    Proposed --> Rejected: schema or port/enum check fails
+    Validated --> Compiled: compile_catalog() writes tfvars.json
+    Compiled --> Audited: CatalogAuditLedger.verify() ok
+    Rejected --> [*]
+    Audited --> [*]

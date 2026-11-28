@@ -1,0 +1,7 @@
+service_id: svc-snowflake-aws-01
+service_name: com.amazonaws.vpce.us-east-1.snowflake
+mechanism: aws-privatelink
+endpoint_port: 443
+environment: prod
+owner_team: data-platform
+consumer_vpc_ref: vpc-prod-core-01

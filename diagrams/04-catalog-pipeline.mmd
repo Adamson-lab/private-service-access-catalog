@@ -1,0 +1,6 @@
+flowchart LR
+    Yaml["catalog/*.yaml"] --> Parser["parse_catalog_yaml"]
+    Parser --> Validator["validate_catalog_entry"]
+    Validator --> Compiler["compile_catalog"]
+    Compiler --> Tfvars["generated/*/*.tfvars.json"]
+    Compiler --> Ledger["CatalogAuditLedger"]

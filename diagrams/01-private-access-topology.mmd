@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph ConsumerVPCs["Consumer VPCs and VNets"]
+        Consumer["Workload Subnets"]
+    end
+
+    subgraph CatalogControl["Catalog Validation and Compiler"]
+        Catalog["catalog/*.yaml"]
+        CLI["psactl.cli"]
+        Ledger["CatalogAuditLedger"]
+        Catalog --> CLI
+        CLI --> Ledger
+    end
+
+    subgraph PrivateAccessPlanes["Private Connectivity Mechanisms"]
+        PL["aws-privatelink"]
+        PE["azure-private-endpoint"]
+        PSC["gcp-private-service-connect"]
+        Gen["generated/*/*.tfvars.json"]
+        CLI --> Gen
+        Gen --> PL
+        Gen --> PE
+        Gen --> PSC
+    end
+
+    Consumer -->|"Interface Endpoint"| PL
+    Consumer -->|"Private Link IP"| PE
+    Consumer -->|"PSC Forwarding Rule"| PSC

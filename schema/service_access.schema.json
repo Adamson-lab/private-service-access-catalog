@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private Service Access Catalog Entry",
+  "type": "object",
+  "required": [
+    "service_id",
+    "service_name",
+    "mechanism",
+    "endpoint_port",
+    "environment",
+    "owner_team",
+    "consumer_vpc_ref"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "service_id": { "type": "string", "minLength": 3, "maxLength": 64 },
+    "service_name": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "mechanism": {
+      "enum": [
+        "aws-privatelink",
+        "azure-private-endpoint",
+        "gcp-private-service-connect"
+      ]
+    },
+    "endpoint_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "environment": { "enum": ["dev", "staging", "prod"] },
+    "owner_team": { "type": "string", "minLength": 2, "maxLength": 64 },
+    "consumer_vpc_ref": { "type": "string", "minLength": 3, "maxLength": 128 }
+  }
+}
